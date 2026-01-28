@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grading</title>
+    <style>
+        body{
+            /* display: flex; */
+            font-family:Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            /* border: 1px solid; */
+            height: 100vh; /*เต็มหน้าจอ*/
+        }
+
+        .container{
+            display: flex;
+            flex-direction: column;
+            margin-top: 10px;
+        }
+
+        .form-row{
+            display: flex;
+            margin-top: 10px;
+        }
+
+        .form-row label{
+            width: 100px;
+            margin-right: 10px;
+        }
+
+        .form-row input{
+            flex: 1;
+            padding: 6px;
+        }
+
+        .button-group{
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        input{
+            border: 2px solid;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        input:focus{
+            background-color: rgb(219, 219, 219);
+        }
+
+        button#btn-calculate{
+            background-color: blue;
+            padding: 10px;
+            color: white;
+        }
+
+        button#btn-calculate:disabled{
+            background-color: #cccccc;
+            color: #666666;
+            cursor: not-allowed;
+        }
+
+        button#btn-clear{
+            background-color: gray;
+            color: white;
+        }
+
+        #result-container{
+            background-color: rgb(255, 255, 211);
+            border-left: 4px solid green;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Student Grade System</h1>
+    <h2>Input Form</h2>
+    <hr>
+    <!-- input Fields -->
+    <div class="container">
+        <!-- รับค่าชื่อ -->
+        <div class="form-row">
+        <label for="student-name">ชื่อ: </label>
+        <input  type="text" id="student-name" required>
+        </div>
+        
+
+        <!-- รับค่ารายวิชา -->
+         <div class="form-row">
+        <label for="subject-name">รายวิชา: </label>
+        <input type="text" id="subject-name" required>
+         </div>
+        
+
+        <!-- รับค่าคะแนนสอบกลางภาค โดยรับค่าน้อยสุดคืิ 0 และรับค่ามากสุดคือ 100-->
+         <div class="form-row">
+        <label for="midterm-score">คะแนนสอบกลางภาค: </label>
+        <input type="number" id="midterm-score" min="0" max="100" required>
+        </div>
+        
+
+        <!-- รับค่าคะแนนสอบปลายภาค -->
+         <div class="form-row">
+        <label for="final-score">คะแนนสอบปลายภาค: </label>
+        <input type="number" id="final-score" min="0" max="100" required>
+        </div>
+        
+
+        <!-- รับค่าคะแนนงาน -->
+         <div class="form-row">
+         <label for="assignment-score">คะแนนงาน:</label>
+         <input type="number" id="assignment-score" min="0" max="100" required>
+         </div>
+         
+
+        <!-- ปุ่มดำเนินการ -->
+        <div class="button-group">
+         <button id="btn-calculate">Calculate Grade</button>
+         <button id="btn-clear">Clear</button>
+        </div>
+
+    </div>
+
+    <h2>RESULTS</h2>
+    <hr>
+    <!-- Result Section (hidden by default) -->
+    <div id="result-container">
+        <p>Total Score: <span id="total-score">0</span></p>
+        <p>final Gread: <span id="final-grade">-</span></p>
+        <p>Status: <span id="pass-status">-</span></p>
+    </div>
+
+    <h2>Load Previous Data</h2>
+    <hr>
+    <table>
+        <thead>
+            <tr>
+                <th>ชื่อ</th>
+                <th>รายวิชา</th>
+                <th>คะแนนรวม</th>
+                <th>เกรด</th>
+                <th>สถานะ</th>
+            </tr>
+        </thead>
+        <tbody id="result-table-body">
+        </tbody>
+    </table>
+
+</body>
+</html>
