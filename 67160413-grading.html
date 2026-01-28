@@ -199,6 +199,20 @@
             }
         }
 
+        function saveToStorage(data){
+            let studentData = localStorage.getItem("studentData")
+
+            if(studentData === null){
+                studentData = [];
+            }else{
+                studentData = JSON.parse(studentData);
+            }
+
+            studentData.push(data);
+
+            localStorage.setItem("studentData", JSON.stringify(studentData))
+        }
+
     </script>
 
 </body>
