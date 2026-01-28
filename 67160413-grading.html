@@ -149,5 +149,25 @@
         </tbody>
     </table>
 
+    <script>
+        function validateScore(score){
+            if(score === null || score === undefined || score === ""){
+                return false;
+            }
+            
+            const number = Number(score);
+
+            if(isNaN(number)){
+                return false;
+            }
+
+            if(number < 0 || number > 100){
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+
 </body>
 </html>
